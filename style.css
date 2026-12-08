@@ -153,6 +153,11 @@ blockquote footer{margin-top:10px;color:var(--gold);font-family:var(--f-head);fo
 .foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .foot a:hover{color:var(--b)}
 
+/* video cards */
+.vshot{aspect-ratio:auto;display:grid;place-items:center;padding:22px 0 0;background:linear-gradient(160deg,#1a1450,#0a2a6a)}
+.vshot video{display:block;width:62%;height:auto;background:#000}
+.vshot video.frame-v{border-radius:26px 26px 0 0;border:3px solid #202850;border-bottom:0}
+.card:hover .vshot video{transform:none}
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .js .reveal.in{opacity:1;transform:none}

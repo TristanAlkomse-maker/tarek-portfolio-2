@@ -8,7 +8,7 @@
       hCta1:'شاهد أعمالي', hCta2:'تواصل معي', bdg1:'منظومات · ويب · جوال', bdg2:'خلفية قانونية',
       s1:'منتجات منفّذة وتعمل فعليًا', s2:'أخطاء محاسبية لدى العميل', s3:'بقاعدة كود واحدة', s4:'ثلاث لغات عمل',
       tSkills:'مهاراتي', tProjects:'أعمالي', fAll:'الكل', fWeb:'مواقع', fApp:'تطبيقات', fSys:'منظومات',
-      cSys:'منظومة', cSysPwa:'منظومة · PWA', cWeb:'موقع', cApp:'تطبيق جوال', visit:'زيارة الموقع',
+      cSys:'منظومة', cSysPwa:'منظومة · PWA', cWeb:'موقع', cApp:'تطبيق جوال', cWebApp:'تطبيق ويب', visit:'زيارة الموقع',
       p1t:'منظومة إدارية لجهة حكومية', p1d:'صمّمتها وطوّرتها لصالح مكتب التطوير والتشغيل: واجهة وخادم وقاعدة بيانات.',
       p2t:'برنامج محاسبي لـ H.M Mall', p2d:'خفّض الأخطاء المحاسبية إلى أقل من 1%، وسهّل مراجعة الإيرادات والمصروفات، ويُثبَّت كتطبيق ويب.',
       p3d:'موقع سياحي ثنائي اللغة لرحلات بيلاروسيا: الجولات والفنادق والتأشيرة.',
@@ -16,6 +16,7 @@
       p5d:'الموقع التعريفي لمجمّع تجاري: المحلات والعروض والتخفيضات ومعرض الصور.',
       p6t:'رقّة لتقسيم العطور', p6d:'متجر عطور أصلية بأحجام صغيرة، بهوية فاخرة وتصفّح للمنتجات والأسعار.',
       p7d:'متجر يعمل على iOS وAndroid بقاعدة كود واحدة، مع كتالوج ومفضلة وسلة.',
+      p9t:'تطبيق توصيل طلبات', p9d:'قوائم المتاجر والمطاعم، سلة، تأكيد الطلب، ورسوم التوصيل مع الدفع عند الاستلام. (نموذج تجريبي)',
       p8t:'صلاحيتي', p8d:'تطبيق أندرويد يقرأ تاريخ انتهاء المنتجات بالكاميرا وينبّه قبل أن تفسد. (نسخة معاينة)',
       quote:'أفهم المتطلبات قبل أن أكتب الكود.', quoteBy:'— طارق مختار',
       tAbout:'عنّي',
@@ -35,7 +36,7 @@
       hCta1:'View my work', hCta2:'Get in touch', bdg1:'Systems · Web · Mobile', bdg2:'Legal background',
       s1:'Shipped products, running live', s2:'Accounting errors at the client', s3:'From a single codebase', s4:'Working languages',
       tSkills:'Skills', tProjects:'Selected Work', fAll:'All', fWeb:'Websites', fApp:'Apps', fSys:'Systems',
-      cSys:'System', cSysPwa:'System · PWA', cWeb:'Website', cApp:'Mobile app', visit:'Visit site',
+      cSys:'System', cSysPwa:'System · PWA', cWeb:'Website', cApp:'Mobile app', cWebApp:'Web app', visit:'Visit site',
       p1t:'Management system for a government body', p1d:'Designed and built for a development & operations office: interface, server and database.',
       p2t:'Accounting software for H.M Mall', p2d:'Cut accounting errors to under 1%, simplified revenue and expense review, installable as a PWA.',
       p3d:'Bilingual tourism site for trips to Belarus: tours, hotels and visas.',
@@ -43,6 +44,7 @@
       p5d:'Marketing site for a shopping mall: stores, offers, discounts and a photo gallery.',
       p6t:'Reqqa — Perfume Decants', p6d:'Original fragrances in small sizes, with a refined brand look and product/price browsing.',
       p7d:'A store app on iOS and Android from one codebase, with catalog, favorites and cart.',
+      p9t:'Delivery ordering app', p9d:'Store and restaurant menus, cart, order confirmation and delivery fees with cash on delivery. (Demo build)',
       p8t:'Salahiyati', p8d:'Android app that reads product expiry dates with the camera and warns you before they spoil. (Preview build)',
       quote:'I understand the requirements before I write the code.', quoteBy:'— Tarek Mukhtar',
       tAbout:'About',
@@ -122,6 +124,20 @@
     });
   } else {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // videos: play only while visible
+  var vids = document.querySelectorAll('video');
+  if ('IntersectionObserver' in window && !reduce) {
+    var vo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { threshold: .35 });
+    vids.forEach(function (v) { vo.observe(v); });
+  } else {
+    vids.forEach(function (v) { v.controls = true; });
   }
 
   // filters
