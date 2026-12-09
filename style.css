@@ -75,9 +75,7 @@ svg.stroke,.btn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-lineca
 @keyframes spin{to{transform:rotate(360deg)}}
 .badge{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;background:rgba(10,16,48,.82);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:.8rem;font-weight:400;animation:float 6s ease-in-out infinite}
 .badge b{font-family:'Manrope';color:var(--b);font-size:1rem}
-.b1{inset-inline-start:-30px;top:18%}
-.b2{inset-inline-end:-24px;bottom:16%;animation-delay:-3s}
-.b2 b{color:var(--gold)}
+.b1{inset-inline-end:-24px;bottom:16%}
 @keyframes float{50%{transform:translateY(-10px)}}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
@@ -182,7 +180,7 @@ a.wshot{aspect-ratio:auto;display:block}
   .links.open{transform:none}
   .links a{padding:14px 0;border-bottom:1px solid var(--line)}
   .grid{grid-template-columns:1fr}
-  .b1{inset-inline-start:-8px}.b2{inset-inline-end:-8px}
+  .b1{inset-inline-end:-8px}
   .title::before,.title::after{max-width:60px}
   .sec{padding:64px 0}
 }
