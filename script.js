@@ -2,9 +2,10 @@
   'use strict';
   var D = {
     ar: {
+      title:'طارق مختار | مطوّر مواقع وتطبيقات في طرابلس، ليبيا',
       skip:'تخطَّ إلى المحتوى', logoName:'طارق مختار', nHome:'الرئيسية', nSkills:'المهارات', nProjects:'الأعمال', nAbout:'عنّي', nContact:'تواصل',
       hKicker:'مرحبًا، أنا', hName:'طارق مختار', hRolePre:'أبني',
-      hLead:'منظومات إدارية ومواقع وتطبيقات جوال، من الواجهة إلى الخادم وقاعدة البيانات — بعقلية قانونية تحفظ دقّة البيانات وسلامتها.',
+      hLead:'مطوّر مواقع وتطبيقات جوال ومنظومات إدارية في طرابلس، ليبيا — من الواجهة إلى الخادم وقاعدة البيانات، بعقلية قانونية تحفظ دقّة البيانات وسلامتها.',
       hCta1:'شاهد أعمالي', hCta2:'تواصل معي', bdg1:'منظومات · ويب · جوال',
       s1:'منتجات منفّذة وتعمل فعليًا', s2:'أخطاء محاسبية لدى العميل', s3:'بقاعدة كود واحدة', s4:'ثلاث لغات عمل',
       tSkills:'مهاراتي', tProjects:'أعمالي', fAll:'الكل', fWeb:'مواقع', fApp:'تطبيقات', fSys:'منظومات',
@@ -30,9 +31,10 @@
       roles:['منظومات إدارية','مواقع إلكترونية','تطبيقات جوال'], need:'اكتب اسمك ورسالتك أولًا.'
     },
     en: {
+      title:'Tarek Mukhtar | Web & Mobile App Developer in Tripoli, Libya',
       skip:'Skip to content', logoName:'Tarek Mukhtar', nHome:'Home', nSkills:'Skills', nProjects:'Work', nAbout:'About', nContact:'Contact',
       hKicker:'Hello, I’m', hName:'Tarek Mukhtar', hRolePre:'I build',
-      hLead:'Management systems, websites and mobile apps — from interface to server and database — with a legal mindset that protects data accuracy and integrity.',
+      hLead:'Web, mobile app and management-system developer in Tripoli, Libya — from interface to server and database — with a legal mindset that protects data accuracy and integrity.',
       hCta1:'View my work', hCta2:'Get in touch', bdg1:'Systems · Web · Mobile',
       s1:'Shipped products, running live', s2:'Accounting errors at the client', s3:'From a single codebase', s4:'Working languages',
       tSkills:'Skills', tProjects:'Selected Work', fAll:'All', fWeb:'Websites', fApp:'Apps', fSys:'Systems',
@@ -60,7 +62,10 @@
   };
 
   var root = document.documentElement, lang = 'ar';
-  try { lang = localStorage.getItem('lang') || 'ar'; } catch (e) {}
+  // Each language has its own static page (data-lang on <html>), so search engines index both.
+  var fixed = root.getAttribute('data-lang');
+  if (fixed && D[fixed]) { lang = fixed; }
+  else { try { lang = localStorage.getItem('lang') || 'ar'; } catch (e) {} }
   if (!D[lang]) lang = 'ar';
 
   var typeEl = document.getElementById('type'), ti = 0, ci = 0, del = false, timer;
@@ -79,16 +84,16 @@
   function apply(l) {
     lang = l;
     root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
-    document.title = l === 'ar' ? 'طارق مختار | مطوّر منظومات ومواقع وتطبيقات' : 'Tarek Mukhtar | Systems, Web & Mobile Developer';
+    document.title = D[l].title;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = D[l][el.getAttribute('data-i18n')];
       if (v != null) el.textContent = v;
     });
-    document.getElementById('lang').textContent = l === 'ar' ? 'EN' : 'عربي';
+    if (!fixed) document.getElementById('lang').textContent = l === 'ar' ? 'EN' : 'عربي';
     clearTimeout(timer); ti = 0; ci = 0; del = false; tick();
-    try { localStorage.setItem('lang', l); } catch (e) {}
+    if (!fixed) { try { localStorage.setItem('lang', l); } catch (e) {} }
   }
-  document.getElementById('lang').addEventListener('click', function () { apply(lang === 'ar' ? 'en' : 'ar'); });
+  if (!fixed) document.getElementById('lang').addEventListener('click', function () { apply(lang === 'ar' ? 'en' : 'ar'); });
   apply(lang);
 
   // nav

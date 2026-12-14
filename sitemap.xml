@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tarek-mukhtar.ly/</loc>
     <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tarek-mukhtar.ly/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tarek-mukhtar.ly/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tarek-mukhtar.ly/"/>
+  </url>
+  <url>
+    <loc>https://tarek-mukhtar.ly/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tarek-mukhtar.ly/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tarek-mukhtar.ly/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tarek-mukhtar.ly/"/>
   </url>
 </urlset>
